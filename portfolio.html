@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Terminal Portfolio</title>
+  <style>
+    :root {
+      --bg: #070708;
+      --muted: #9aa0a6;
+      --accent: #ffffff;
+      --glow: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--accent);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      overflow-x: hidden;
+    }
+
+    /* Header (your existing one) */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      backdrop-filter: blur(6px);
+      z-index: 50;
+    }
+
+    .brand { font-weight: 700; letter-spacing: 2px; }
+    .nav { display: flex; gap: 20px; align-items: center; }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta {
+      border: 1px solid var(--glow);
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Page transition overlay */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #ffffff08 0%, #000000 100%);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.8s cubic-bezier(0.83, 0, 0.17, 1);
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .transition-overlay.active {
+      transform: scaleY(1);
+    }
+
+    /* Optional fade for content */
+    main {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    body.loaded main {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Just demo content */
+    section {
+      padding: 140px 8vw 100px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+     :root {
+      --bg: #070708;
+      --muted: #9aa0a6;
+      --accent: #ffffff;
+      --glow: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--accent);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand { font-weight: 700; letter-spacing: 2px; }
+    .nav { display: flex; gap: 20px; align-items: center; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .cta {
+      border: 1px solid var(--glow);
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ---------- Contact Section ---------- */
+    .contact {
+      padding: 140px 8vw 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 60px;
+      min-height: 100vh;
+    }
+
+    .contact h1 {
+      font-size: 56px;
+      font-weight: 800;
+      margin: 0 0 20px;
+      letter-spacing: -1px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-links a {
+      border: 1px solid var(--glow);
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact-links a:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-4px);
+    }
+
+    /* ---------- Review Form ---------- */
+    .review {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glow);
+      border-radius: 16px;
+      padding: 40px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .review h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .review form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .review input, .review textarea {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glow);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--accent);
+      font-size: 15px;
+      outline: none;
+      resize: none;
+    }
+
+    .review input:focus, .review textarea:focus {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .review button {
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glow);
+      border-radius: 10px;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .review button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .contact h1 { font-size: 40px; }
+      .contact { padding: 120px 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="transition-overlay"></div>
+
+  <header class="site-header">
+    <div class="brand">BITCHES</div>
+    <nav class="nav">
+      <a href="terminal.html">Home</a>
+      <a href="portfolio.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a class="cta" href="Images/OS_GDAjikePrinceJoseph.pdf" download>Download CV</a> <!--upload cv use as src to download for universal access-->
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <creattie-embed
+ src="https://d1jj76g3lut4fe.cloudfront.net/saved_colors/133740/neMHoNTnyW3JLKim.json"
+ delay="1"
+ speed="100"
+ frame_rate="24"
+ trigger="loop"
+ style="width:600px;background-color:none ">
+</creattie-embed>
+<script src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441" defer></script>
+    </section>
+  </main>
+
+  <script>
+    const overlay = document.querySelector('.transition-overlay');
+    const links = document.querySelectorAll('a[href]');
+
+    // Fade in content when loaded
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+
+    // Animate when navigating away
+    links.forEach(link => {
+      const url = link.getAttribute('href');
+      if (url && !url.startsWith('#') && !url.startsWith('mailto') && !url.startsWith('https')) {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          overlay.classList.add('active');
+          setTimeout(() => {
+            window.location.href = url;
+          }, 700);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

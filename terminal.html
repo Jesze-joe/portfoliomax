@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio</title>
+  <style>
+:root {
+  --bg: #070708;
+  --muted: #9aa0a6;
+  --accent: #ffffff;
+  --glow: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Global Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  z-index: 50;
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.cta {
+  border: 1px solid var(--glow);
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  padding: 120px 8vw 60px;
+  align-items: center;
+  gap: 40px;
+}
+
+.left {
+  max-width: 650px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.headline {
+  font-size: 50px;
+  line-height: 0.95;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+  overflow: visible;
+}
+
+.headline .line {
+  display: block;
+  will-change: transform;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.sub {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 700px;
+}
+
+/* ---------- Numbers / Side Column ---------- */
+.side {
+  position: absolute;
+  right: 10px;
+  height: 320px;
+  overflow: hidden;
+}
+
+.numbers {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.numbers .col {
+  height: 40px;
+  overflow: hidden;
+}
+
+.digits {
+  display: block;
+  transform: translateY(0);
+  transition: transform 0.2s linear;
+}
+
+/* ---------- Decorative Vertical Rule ---------- */
+.vertical-rule {
+  position: absolute;
+  left: -40px;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* ---------- Reveal Animation ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Portfolio Section ---------- */
+.portfolio {
+  padding: 120px 8vw;
+  background: var(--bg);
+}
+
+.portfolio h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  letter-spacing: -0.5px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+/* ---------- Portfolio Card ---------- */
+.card {
+  perspective: 800px;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-content {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glow);
+  border-radius: 16px;
+  padding: 40px 24px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotateY(0deg) rotateX(0deg);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  will-change: transform;
+}
+
+.card:hover .card-content {
+  transform: rotateY(var(--rotateY)) rotateX(var(--rotateX));
+  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.06);
+}
+
+.card h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+/* ---------- Glow Light Overlay ---------- */
+.card-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover .card-content::before {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 120px 6vw;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .headline {
+    font-size: 40px;
+  }
+
+  .portfolio {
+    padding: 80px 6vw;
+  }
+}
+/* ---------- Staggered Reveal Animation ---------- */
+.portfolio-grid .card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.portfolio-grid .card.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger timing for each card */
+.portfolio-grid .card:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.portfolio-grid .card:nth-child(2) {
+  transition-delay: 0.25s;
+}
+.portfolio-grid .card:nth-child(3) {
+  transition-delay: 0.4s;
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">BITCHES</div>
+    <nav class="nav">
+      <a href="terminal.html">Home</a>
+      <a href="portfolio.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a class="cta" href="Images/OS_GDAjikePrinceJoseph.pdf" download>Download CV</a> <!--upload cv use as src to download for universal access-->
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="left">
+        <div class="eyebrow">HELLO, EXPLORE</div>
+
+        <!-- Headline lines with scroll-driven parallax -->
+        <h1 class="headline">
+          <span class="line" data-speed="0.25">Crafting Digital Experiences that Inspires,</span>
+          <span class="line" data-speed="0.40">One Pixel at a Time.</span>
+        </h1>
+
+        <p class="sub reveal">I’m a creative web designer focused on building intuitive, visually engaging, and responsive websites that tell your story beautifully.</p>
+      </div>
+
+      <aside class="side" aria-hidden="true">
+        <div class="vertical-rule"></div>
+        <div class="numbers" id="numbers">
+          <!-- three columns of vertical scrolling digits to mimic the numeric visual on the reference -->
+          <div class="">
+            
+<creattie-embed
+ src="https://d1jj76g3lut4fe.cloudfront.net/saved_colors/133740/Pln9dcjdtLQajpTF.json"
+ delay="1"
+ speed="100"
+ frame_rate="24"
+ trigger="loop"
+ style="width:600px; height: 473px; background-color: none">
+</creattie-embed>
+<script src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441" defer></script>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- filler content so page is scrollable and effects are visible -->
+    <section style="height:7vh;background:linear-gradient(180deg,transparent rgba(0,0,0,.4));padding:40px 8vw;color:var(--muted)">
+      <h3>I Build Websites That Make an Impression.</h3>
+      <p>From concept to code, I design and develop seamless digital experiences for modern brands, blending aesthetics with performance and storytelling.</p>
+    </section>
+
+    
+        <!-- ===== PORTFOLIO SECTION ===== -->
+    <section class="portfolio">
+      <div class="portfolio-header reveal">
+        <h2 class="portfolio-title">My Projects</h2>
+        <p class="portfolio-sub">A few projects showcasing creativity, structure, and impact.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="card reveal">
+          <div class="card-content">
+            <h3>01 / Portfolio Redesign</h3>
+            <p>A complete reimagining of a personal portfolio with interactive animations and responsive layouts.</p>
+            <a href="#" class="view-btn">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-content">
+            <h3>02 / Brand Website</h3>
+            <p>Designed and developed a bold, modern website for a lifestyle brand with smooth scroll and 3D visuals.</p>
+            <a href="#" class="view-btn">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-content">
+            <h3>03 / Dashboard UI</h3>
+            <p>A data-driven admin interface focusing on clarity, usability, and elegant motion transitions.</p>
+            <a href="#" class="view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // simple scroll-driven parallax for text lines with data-speed
+    const lines = document.querySelectorAll('.headline .line');
+    const revealItems = document.querySelectorAll('.reveal');
+
+    function onScroll(){
+      const sc = window.scrollY || window.pageYOffset;
+      // parallax lines
+      lines.forEach(el=>{
+        const speed = parseFloat(el.dataset.speed) || 0.25;
+        // small offset so initial state isn't identical
+        const y = sc * speed;
+        el.style.transform = `translateY(${y}px)`;
+        // fade slightly based on distance
+        const opacity = Math.max(0.2, 1 - Math.abs(y) / 300);
+        el.style.opacity = opacity;
+      });
+
+      // reveal paragraphs when headline hits
+      revealItems.forEach(el=>{
+        const r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight * 0.75) el.classList.add('in');
+      });
+
+      // numbers translate effect
+      const numberCols = document.querySelectorAll('.digits');
+      numberCols.forEach((col, idx)=>{
+        // different speed per column
+        const speed = 0.6 + idx * 0.2;
+        const t = (sc * speed) % (col.scrollHeight || 120);
+        col.style.transform = `translateY(-${t}px)`;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, {passive:true});
+    // initial run
+    onScroll();
+
+    // smooth resize handling to keep text crisp
+    let resizeTimer;
+    window.addEventListener('resize', ()=>{
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(onScroll,120);
+    });
+
+    // 3D tilt hover effect
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
+    card.style.setProperty('--rotateX', `${rotateX}deg`);
+    card.style.setProperty('--rotateY', `${rotateY}deg`);
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.setProperty('--rotateX', `0deg`);
+    card.style.setProperty('--rotateY', `0deg`);
+  });
+});
+
+// Staggered fade-in for portfolio cards
+const portfolioCards = document.querySelectorAll('.portfolio-grid .card');
+portfolioCards.forEach(card => {
+  const rect = card.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.8) card.classList.add('in');
+});
+
+  </script>
+</body>
+</html>
